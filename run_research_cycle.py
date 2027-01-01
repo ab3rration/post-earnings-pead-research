@@ -45,6 +45,7 @@ SYNTHETIC_PATTERNS = [
     r"\bmock_data\b",
     r"max\([^)]*,\s*(60|65|150|200)\s*\)",
     r"\belse\s+(1\.[234]\d*|2\.[01]\d*|0\.[23]\d*|65|60|150)\b",
+    r"\.get_loc\([^)]*method=",
 ]
 
 
@@ -126,6 +127,8 @@ def enforce_gates_and_record(cycle_id: str, hyp: Dict[str, Any], bt: Dict[str, A
     oos_exp = float(oos.get("net_expectancy_pct", -999.0) or -999.0)
     oos_t = float(oos.get("t_stat", 0.0) or 0.0)
     ctrl_diff = float(oos.get("control_diff_pct", -999.0) or -999.0)
+    top1_share = oos.get("top1_trade_profit_share", None)
+    bad_concentration = (top1_share is not None) and (float(top1_share) > 0.40)
 
     synth_hits = detect_synthetic_code(RUN_TEST_PATH)
     has_leakage = bool(audit.get("leakage_or_bug_found", False)) or bool(synth_hits)
@@ -133,8 +136,9 @@ def enforce_gates_and_record(cycle_id: str, hyp: Dict[str, Any], bt: Dict[str, A
         (oos_events >= 60)
         and (oos_pf >= 1.25)
         and (oos_exp > 0.0)
-        and (oos_t >= 2.0)
+        and (oos_t >= 2.5)
         and (ctrl_diff >= 0.25)
+        and (not bad_concentration)
         and (not has_leakage)
         and (str(audit.get("verdict", "")).upper() == "PASS")
     )
@@ -230,7 +234,7 @@ Inspect `workspace/run_test.py`, `workspace/backtest_output.json`, and `workspac
 HARD KILL GATES (REJECT if ANY fails):
 - OOS (2025–2026) independent events `< 60`
 - OOS Net Profit Factor `< 1.25`
-- OOS Net Expectancy `<= 0` OR `t-stat < 2.0`
+- OOS Net Expectancy `<= 0` OR `t-stat < 2.5`
 - Fails to beat matched control group by `>= +0.25%` per trade
 - ANY look-ahead bias (`D1` close conditioning with `D1` open entry), `.shift(-1)` bug, or synthetic/random data fallback.
 Write `workspace/audit_verdict.json` (`verdict`, `leakage_or_bug_found`, `failed_gates`, `reason`)."""
