@@ -336,7 +336,7 @@ def run_backtest():
     }
 
     output = {
-        "hypothesis_id": "PEAD-D2-VOL-ACCUM-005",
+        "hypothesis_id": "PEAD-D2-VOL-CONG-011",
         "in_sample": in_sample_metrics,
         "out_of_sample": out_of_sample_metrics,
         "cash_account_sim": cash_account_sim
