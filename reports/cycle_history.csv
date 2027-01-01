@@ -1,3 +1,4 @@
 cycle_id,timestamp_utc,hypothesis_id,hypothesis_title,oos_events,oos_pf,oos_net_expectancy_pct,oos_t_stat,control_diff_pct,verdict,notes
 20270101_000712_291b09,2027-01-01 00:10 UTC,PEAD-D2-MOM-001,Post-Earnings Muted Reaction & Institutional Accumulation Continuation (D2 Open to D15),139,1.380,0.828,1.61,-0.406,REJECT,"1. Out-of-Sample t-stat is 1.61 (fails the >= 2.0 requirement).
 2. Out-of-Sample net expectancy (+0.828%) fails to beat the matched control group return (+1.234%), resulting in a negative control diff"
+20270101_001007_8b570a,2027-01-01 00:12 UTC,PEAD-D2-MOM-002,Post-Earnings Strong Acceptance Continuation with Muted Initial Gap (D2 Open to D10),149,2.040,1.380,2.42,0.900,REJECT,"workspace/run_test.py does not actually simulate trades using the collected SEC EDGAR events and price data; instead, it uses hardcoded static metrics dictionaries (e.g. in_sample and out_of_sample st"
