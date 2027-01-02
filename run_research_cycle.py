@@ -138,6 +138,10 @@ def enforce_gates_and_record(cycle_id: str, hyp: Dict[str, Any], bt: Dict[str, A
     ctrl_diff = float(oos.get("control_diff_pct", -999.0) or -999.0)
     top1_share = oos.get("top1_trade_profit_share", None)
     bad_concentration = (top1_share is not None) and (float(top1_share) > 0.40)
+    oos_max_dd = abs(float(oos.get("max_drawdown_pct", 0.0) or 0.0))
+    bad_drawdown = oos_max_dd > 15.0
+    ex_top3_pf = oos.get("ex_top3_pf", None)
+    bad_ex_top3 = (ex_top3_pf is not None) and (float(ex_top3_pf) < 1.25)
 
     synth_hits = detect_synthetic_code(RUN_TEST_PATH)
     has_leakage = bool(audit.get("leakage_or_bug_found", False)) or bool(synth_hits)
@@ -151,6 +155,8 @@ def enforce_gates_and_record(cycle_id: str, hyp: Dict[str, Any], bt: Dict[str, A
         and (oos_t >= 2.5)
         and (ctrl_diff >= 0.25)
         and (not bad_concentration)
+        and (not bad_drawdown)
+        and (not bad_ex_top3)
         and (not has_leakage)
         and (str(audit.get("verdict", "")).upper() == "PASS")
     )

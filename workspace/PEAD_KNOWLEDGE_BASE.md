@@ -31,3 +31,6 @@ Explore **only** post-earnings drift (`T+1` to `T+20`) **strictly AFTER** `8-K` 
 2. **ZERO Synthetic Data (HARD KILL):** NEVER use `np.random`, `random.*`, `hashlib.*`, or dummy dates.
 3. **Slippage & Cash Account Realism:** `15 bps` RT for large/mega-cap (`ADV > $20M`), `35 bps` RT for mid/small-cap (`ADV $3M–$20M`). Simulate `< $2,000` long-only Fidelity cash account ($0 commissions, T+1 settled cash, `$250–$500` per position).
 4. **Hard Out-of-Sample (2025–2026) Kill Gates:** `OOS Events >= 60`, `OOS Net PF >= 1.25`, `OOS Net Expectancy > 0`, `t-stat >= 2.0`, beats matched non-earnings calendar control by `>= +0.25%` per trade.
+
+## Hostile Audit Lessons
+- Large-cap S&P 500 post-earnings D2-to-D15 drift with 1.5x D1 volume (`PEAD-D2-VOL-ACCUM-005`) is statistically insignificant once clustered by earnings week (`OOS t_clust = 1.56`, `Ex-Top-3 t_clust = 1.14`) and locks up `$80–$2,000` cash slots — abandon 14-day S&P 500 PEAD holds and require calendar-week clustered `t >= 2.5` plus open-gap stop fills (`Open <= Stop_Price -> fill at Open`).
